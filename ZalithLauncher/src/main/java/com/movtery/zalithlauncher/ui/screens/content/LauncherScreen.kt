@@ -127,7 +127,7 @@ private const val ActionMenuWeight = 3f
 private val ActionMenuOuterPadding = 12.dp
 
 @Composable
-fun LauncherScreen(
+fun LauncherScreenOld(
     backStackViewModel: ScreenBackStackViewModel,
     navigateToVersions: (Version) -> Unit,
     onLaunchGame: (Version?) -> Unit,
