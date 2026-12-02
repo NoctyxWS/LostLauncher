@@ -730,3 +730,71 @@ private fun ActionMenu(
         toVersionSettingsScreen = toVersionSettingsScreen,
     )
 }
+
+@Composable
+fun LauncherScreen(
+    backStackViewModel: ScreenBackStackViewModel,
+    navigateToVersions: (Version) -> Unit,
+    onLaunchGame: (Version?) -> Unit,
+    onQuickPlayServer: (Version?, String) -> Unit,
+    onOpenLink: (String) -> Unit,
+    startGuideOnce: (GuideKeys.Keys) -> Unit,
+) {
+    BaseScreen(
+        screenKey = NormalNavKey.LauncherMain,
+        currentKey = backStackViewModel.mainScreen.currentKey
+    ) { _ ->
+        LostHomeLayout(onLaunchGame = onLaunchGame)
+    }
+}
+
+@Composable
+private fun LostHomeLayout(
+    onLaunchGame: (Version?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            androidx.compose.material3.FilledTonalButton(
+                onClick = { },
+                modifier = Modifier.width(150.dp)
+            ) { Text(text = "Versões") }
+            androidx.compose.material3.FilledTonalButton(
+                onClick = { },
+                modifier = Modifier.width(150.dp)
+            ) { Text(text = "Mods") }
+            androidx.compose.material3.FilledTonalButton(
+                onClick = { },
+                modifier = Modifier.width(150.dp)
+            ) { Text(text = "Configs") }
+        }
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .fillMaxHeight()
+                .fillMaxWidth(0.4f)
+                .padding(vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            PetModelContent(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                dockedSide = ActionMenuSide.START
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            androidx.compose.material3.Button(
+                onClick = { onLaunchGame(null) },
+                modifier = Modifier
+                    .fillMaxWidth(0.8f)
+                    .height(56.dp)
+            ) { Text(text = "JOGAR", style = MaterialTheme.typography.titleMedium) }
+        }
+    }
+}
