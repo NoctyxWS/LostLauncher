@@ -744,7 +744,10 @@ fun LauncherScreen(
         screenKey = NormalNavKey.LauncherMain,
         currentKey = backStackViewModel.mainScreen.currentKey
     ) { _ ->
-        LostHomeLayout(onLaunchGame = onLaunchGame)
+        LostHomeLayout(
+    onLaunchGame = onLaunchGame,
+    onOpenMods = { backStackViewModel.navigateToDownload() },
+)
     }
 }
 
