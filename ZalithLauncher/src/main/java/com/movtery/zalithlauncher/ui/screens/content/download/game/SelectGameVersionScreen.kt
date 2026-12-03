@@ -346,6 +346,9 @@ private fun List<MinecraftVersion>.filterVersions(
     //Fix：单独过滤版本名称
     val versionId = versionFilter.id
     versionId.isEmptyOrBlank() || version.version.id.contains(versionId)
+}.filter { version ->
+    //LostLauncher: só estas duas versões
+    version.version.id == "1.20.1" || version.version.id == "1.21.11"
 }
 
 @Composable
