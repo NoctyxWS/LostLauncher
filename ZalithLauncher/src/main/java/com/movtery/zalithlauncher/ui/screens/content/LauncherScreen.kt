@@ -754,6 +754,7 @@ fun LauncherScreen(
 @Composable
 private fun LostHomeLayout(
     onLaunchGame: (Version?) -> Unit,
+    onOpenMods: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
@@ -764,7 +765,7 @@ private fun LostHomeLayout(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             androidx.compose.material3.FilledTonalButton(
-                onClick = { },
+                onClick = onOpenMods,
                 modifier = Modifier.width(150.dp)
             ) { Text(text = "Versões") }
             androidx.compose.material3.FilledTonalButton(
