@@ -136,6 +136,7 @@ fun DownloadScreen(
         useClassEquality = true
     ) { isVisible: Boolean ->
         Row(modifier = Modifier.fillMaxSize()) {
+            /*
             TabMenu(
                 modifier = Modifier.fillMaxHeight(),
                 isVisible = isVisible,
